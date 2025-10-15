@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:alpine
+    environment:
+      POSTGRES_USER: neksuser
+      POSTGRES_PASWORD: Luluneks15
+      POSTGRES_DB: neksdb
+    volumes:
+      - ./database/db-init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+  backend:
+    build: ./backend
+    environment:
+      POSTGRES_USER: neksuser
+      POSTGRES_PASSWORD: Luluneks15
+      POSTGRES-DB: neksdb
+    posts:
+      - "5000:5000" #this is just backend 
+    depends_on:
+      - db
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      REACT_APP_APT_URL: http://localhost:5000
+    depends_on:
+      - backend
